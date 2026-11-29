@@ -19,6 +19,7 @@ const avisar = () => oyentes.forEach((fn) => fn());
 export function save() { almacen.guardar('fa-practica', DB); avisar(); }
 
 export function alternarHecha(id) {
+  if (!hechas.has(id)) globalThis.gcEvento?.('leccion', id);
   hechas.has(id) ? hechas.delete(id) : hechas.add(id);
   almacen.guardar('fa-done', [...hechas]);
   avisar();

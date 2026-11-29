@@ -109,6 +109,7 @@ class Quiz {
   }
   finish(timeout) {
     if (this.finished) return; this.finished = true;
+    globalThis.gcEvento?.('cuestionario', location.hash.slice(2) + ' (' + this.mode + ')');
     if (this.mode === 'exam') document.body.classList.remove('exam-on');
     clearInterval(this.tick); clearTimeout(this.adv); document.removeEventListener('keydown', this.key);
     if (this.mode === 'exam') {
